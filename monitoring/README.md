@@ -1,7 +1,15 @@
 # ПЗ 14 — мониторинг
 
-Основной вариант рассчитан на Linux-ВМ. Запуск: docker compose up -d.
-Для локального стенда Docker Desktop: docker compose -f compose.desktop.yml up -d.
+Основной вариант рассчитан на учебную ВМ Ubuntu 24.04. В каталоге monitoring выполните `docker compose config -q`, `docker compose up -d` и `docker compose ps`.
+Проверьте через `ss -ltn`, что порты 9090, 3000, 9100 и 18080 слушают адрес 127.0.0.1. Пробросьте Prometheus и Grafana через SSH с управляющего компьютера.
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:29090:127.0.0.1:9090 -L 127.0.0.1:23000:127.0.0.1:3000 devops@192.168.56.101
+```
+
+Укажите фактические адрес, SSH-порт и ключ учебной ВМ. На хосте откройте http://127.0.0.1:29090/targets и http://127.0.0.1:23000. При первом входе смените пароль Grafana. Интервал опроса составляет 15 секунд. На ВМ с одним vCPU тайм-аут cAdvisor увеличен до 14 секунд из-за пропусков при нагрузке.
+
+Для вспомогательного стенда Docker Desktop выполните `docker compose -f compose.desktop.yml up -d`.
 В этом варианте Prometheus доступен на 127.0.0.1:19090, Grafana на 127.0.0.1:13000.
 Импортируйте dashboard.json и выберите источник Prometheus.
 Для остановки используйте docker compose down с тем же файлом. Именованные тома сохраняются.
