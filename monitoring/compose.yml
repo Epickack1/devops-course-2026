@@ -46,6 +46,9 @@ services:
       - --port=18080
       - --housekeeping_interval=10s
       - --allow_dynamic_housekeeping=false
+      - --docker_only=true
+      - --enable_metrics=cpu,memory
+      - --store_container_labels=false
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
